@@ -38,8 +38,6 @@ jobs:
           sed -i 's|com/vpntun/core|com/hiddify/core|g' android/app/build.gradle
           sed -i 's|VpntunCoreKt|HiddifyCoreKt|g' android/app/build.gradle
           sed -i 's|com.vpntun.core|com.hiddify.core|g' android/app/build.gradle
-          echo "=== First 15 lines of android/app/build.gradle ==="
-          head -n 15 android/app/build.gradle
 
       - name: Get dependencies
         run: flutter pub get
