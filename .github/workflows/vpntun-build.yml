@@ -26,8 +26,14 @@ jobs:
         with:
           channel: 'stable'
 
-      - name: Download hiddify-core Android libs
-        run: make android-libs
+      - name: Check and download hiddify-core Android libs
+        run: |
+          echo "=== Makefile android-libs ==="
+          grep -A 15 "android-libs:" Makefile || true
+          echo "=== Running make android-libs ==="
+          make android-libs
+          echo "=== Files in android/app/libs ==="
+          ls -la android/app/libs || true
 
       - name: Run rebrand script
         run: python3 rebrand.py
