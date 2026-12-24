@@ -32,8 +32,9 @@ jobs:
       - name: Run rebrand script
         run: python3 rebrand.py
 
-      - name: Restore hiddify-core paths in build.gradle
+      - name: Fix build.gradle after rebrand
         run: |
+          sed -i 's|^Plugins {|plugins {|g' android/app/build.gradle
           sed -i 's|com/vpntun/core|com/hiddify/core|g' android/app/build.gradle
           sed -i 's|VpntunCoreKt|HiddifyCoreKt|g' android/app/build.gradle
           sed -i 's|com.vpntun.core|com.hiddify.core|g' android/app/build.gradle
