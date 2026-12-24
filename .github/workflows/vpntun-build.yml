@@ -15,9 +15,6 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Run rebrand script
-        run: python3 rebrand.py
-
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
@@ -28,6 +25,12 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
+
+      - name: Download hiddify-core Android libs
+        run: make android-libs
+
+      - name: Run rebrand script
+        run: python3 rebrand.py
 
       - name: Get dependencies
         run: flutter pub get
