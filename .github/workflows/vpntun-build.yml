@@ -32,7 +32,7 @@ jobs:
       - name: Run rebrand script
         run: python3 rebrand.py
 
-      - name: Fix build.gradle, FontFamily, font assets, BoxService and PlatformInterfaceWrapper
+      - name: Fix build.gradle, FontFamily, font assets, gRPC methods and PlatformInterfaceWrapper
         run: |
           sed -i 's|^Plugins {|plugins {|g' android/app/build.gradle
           sed -i 's|com/vpntun/core|com/hiddify/core|g' android/app/build.gradle
@@ -40,7 +40,7 @@ jobs:
           sed -i 's|com.vpntun.core|com.hiddify.core|g' android/app/build.gradle
           sed -i 's|FontFamily\.hiddify|FontFamily.vpntun|g' lib/core/theme/app_theme.dart lib/core/localization/locale_extensions.dart
           sed -i 's|assets/fonts/Vpntun-|assets/fonts/Hiddify-|g' pubspec.yaml
-          sed -i 's|ChangeVpntunSettings|ChangeHiddifySettings|g' android/app/src/main/kotlin/com/hiddify/hiddify/bg/BoxService.kt
+          find lib android -type f \( -name "*.dart" -o -name "*.kt" -o -name "*.java" -o -name "*.proto" \) -exec sed -i 's|ChangeVpntunSettings|ChangeHiddifySettings|g' {} +
           sed -i 's|^Package |package |g' android/app/src/main/kotlin/com/hiddify/hiddify/bg/PlatformInterfaceWrapper.kt
           sed -i '/import com\.hiddify\.core\.findConnectionOwnerUid/d' android/app/src/main/kotlin/com/hiddify/hiddify/bg/PlatformInterfaceWrapper.kt
           python3 -c "import re; p='android/app/src/main/kotlin/com/hiddify/hiddify/bg/PlatformInterfaceWrapper.kt'; s=open(p).read(); s=re.sub(r'findConnectionOwnerUid\s*\([^)]*\)', 'Process.INVALID_UID', s); open(p,'w').write(s)"
