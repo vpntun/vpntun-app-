@@ -28,15 +28,20 @@ jobs:
 
       - name: Check and download hiddify-core Android libs
         run: |
-          echo "=== Makefile android-libs ==="
-          grep -A 15 "android-libs:" Makefile || true
+          echo "=== Makefile vars ==="
+          grep -E "CORE_URL|CORE_NAME|ANDROID_OUT|LIB_NAME" Makefile || true
           echo "=== Running make android-libs ==="
           make android-libs
-          echo "=== Files in android/app/libs ==="
+          echo "=== Files in android/app/libs BEFORE rebrand ==="
           ls -la android/app/libs || true
 
       - name: Run rebrand script
         run: python3 rebrand.py
+
+      - name: Check libs AFTER rebrand
+        run: |
+          echo "=== Files in android/app/libs AFTER rebrand ==="
+          ls -la android/app/libs || true
 
       - name: Get dependencies
         run: flutter pub get
