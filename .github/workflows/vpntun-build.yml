@@ -32,12 +32,13 @@ jobs:
       - name: Run rebrand script
         run: python3 rebrand.py
 
-      - name: Fix build.gradle after rebrand
+      - name: Fix build.gradle and FontFamily after rebrand
         run: |
           sed -i 's|^Plugins {|plugins {|g' android/app/build.gradle
           sed -i 's|com/vpntun/core|com/hiddify/core|g' android/app/build.gradle
           sed -i 's|VpntunCoreKt|HiddifyCoreKt|g' android/app/build.gradle
           sed -i 's|com.vpntun.core|com.hiddify.core|g' android/app/build.gradle
+          sed -i 's|FontFamily\.hiddify|FontFamily.vpntun|g' lib/core/theme/app_theme.dart lib/core/localization/locale_extensions.dart
 
       - name: Get dependencies
         run: flutter pub get
