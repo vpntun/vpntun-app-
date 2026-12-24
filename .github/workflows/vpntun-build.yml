@@ -26,22 +26,20 @@ jobs:
         with:
           channel: 'stable'
 
-      - name: Check and download hiddify-core Android libs
-        run: |
-          echo "=== Makefile vars ==="
-          grep -E "CORE_URL|CORE_NAME|ANDROID_OUT|LIB_NAME" Makefile || true
-          echo "=== Running make android-libs ==="
-          make android-libs
-          echo "=== Files in android/app/libs BEFORE rebrand ==="
-          ls -la android/app/libs || true
+      - name: Download hiddify-core Android libs
+        run: make android-libs
 
       - name: Run rebrand script
         run: python3 rebrand.py
 
-      - name: Check libs AFTER rebrand
+      - name: Fix build.gradle after rebrand
         run: |
-          echo "=== Files in android/app/libs AFTER rebrand ==="
-          ls -la android/app/libs || true
+          sed -i 's|^Plugins {|plugins {|g' android/app/build.gradle
+          sed -i 's|com/vpntun/core|com/hiddify/core|g' android/app/build.gradle
+          sed -i 's|VpntunCoreKt|HiddifyCoreKt|g' android/app/build.gradle
+          sed -i 's|com.vpntun.core|com.hiddify.core|g' android/app/build.gradle
+          echo "=== First 15 lines of android/app/build.gradle ==="
+          head -n 15 android/app/build.gradle
 
       - name: Get dependencies
         run: flutter pub get
